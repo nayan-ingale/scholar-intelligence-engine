@@ -1,4 +1,4 @@
-package com.leap.sdi.common.enums;
+package com.leap.sie.common.enums;
 
 /**
  * Funnel stage of a student's journey. Ordered earliest → latest; the journey

@@ -1,8 +1,8 @@
-package com.leap.sdi.dto.llm;
+package com.leap.sie.dto.llm;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonPropertyDescription;
-import com.leap.sdi.common.enums.ConcernLevel;
+import com.leap.sie.common.enums.ConcernLevel;
 
 /**
  * Conversation signals extracted from the chat every advisor turn (live AI output),

@@ -1,6 +1,6 @@
-package com.leap.sdi.dto.response;
+package com.leap.sie.dto.response;
 
-import com.leap.sdi.common.enums.LeadQuality;
+import com.leap.sie.common.enums.LeadQuality;
 
 /** Student profile header shown on the counsellor detail view. */
 public record StudentProfileDto(

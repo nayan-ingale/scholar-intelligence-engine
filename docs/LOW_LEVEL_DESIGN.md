@@ -1,4 +1,4 @@
-# Scholar Decision Intelligence — Low-Level Design (LLD) & Implementation Roadmap · **v2**
+# Scholar Intelligence Engine — Low-Level Design (LLD) & Implementation Roadmap · **v2**
 
 > **Authoritative engineering document.** Supersedes the stack sections of `TECHNICAL_BLUEPRINT.md` and its counsellor-first demo flow.
 > **Stack (locked):** Frontend = Next.js 14 · React · Tailwind · shadcn/ui · TypeScript. Backend = **Java 21 · Spring Boot · Spring Data JPA · Hibernate · PostgreSQL**. AI = **Claude `claude-opus-4-8`, live responses only** (no mocked reasoning) — deterministic Decision Engine + Claude Reasoning Layer.
@@ -214,7 +214,7 @@ sequenceDiagram
 ## 4. Folder Structure (monorepo)
 
 ```
-scholar-decision-intelligence/
+scholar-intelligence-engine/
 ├─ TECHNICAL_BLUEPRINT.md          ← product/strategy (superseded stack + demo flow → this LLD)
 ├─ docs/{LOW_LEVEL_DESIGN.md, demo-script.md}
 ├─ docker-compose.yml              ← PostgreSQL 16
@@ -250,11 +250,11 @@ scholar-decision-intelligence/
 
 ---
 
-## 5. Java Package Structure (`com.leap.sdi` — mirrors Leap's `com.outleap.*`)
+## 5. Java Package Structure (`com.leap.sie` — mirrors Leap's `com.outleap.*`)
 
 ```
-com.leap.sdi
-├─ SdiApplication.java
+com.leap.sie
+├─ SieApplication.java
 ├─ config/   SecurityConfig · AnthropicConfig · JacksonConfig · DemoClock · AsyncConfig(bounded executor)
 ├─ security/ JwtService · JwtAuthFilter · CurrentUser(role, principalId, name)
 ├─ common/   enums/{Stage, LeadQuality, Role(STUDENT/COUNSELLOR/FINANCE_COUNSELLOR/MANAGER),
@@ -463,7 +463,7 @@ interface LlmInteractionRepository extends JpaRepository<LlmInteraction,String> 
 
 ## 12. AI Decision Engine Architecture (deterministic, pure Java — **structure unchanged**, inputs expanded)
 
-`com.leap.sdi.engine` — no Spring, no I/O, fully unit-tested. Same shape as v1 (flyer's `CriticalityScoreCalculator` + `PriorityActionFacadeCsp`). **v2 only adds new input signals to the existing weighted sum + blocker rules — no new components.**
+`com.leap.sie.engine` — no Spring, no I/O, fully unit-tested. Same shape as v1 (flyer's `CriticalityScoreCalculator` + `PriorityActionFacadeCsp`). **v2 only adds new input signals to the existing weighted sum + blocker rules — no new components.**
 
 ```
 DecisionEngine.evaluate(DecisionContext) → DeterministicDecision
@@ -490,7 +490,7 @@ DecisionEngine.evaluate(DecisionContext) → DeterministicDecision
 
 ## 13. Claude Gateway Architecture (one choke point, **three tasks**)
 
-`com.leap.sdi.llm` — synapse-style. Official `com.anthropic:anthropic-java` SDK. Live `claude-opus-4-8` only. Every call logged → `LlmInteraction` (synapse `log-interaction-details` parity). Each task has its own **frozen, prompt-cached** system prompt in `resources/prompts/`.
+`com.leap.sie.llm` — synapse-style. Official `com.anthropic:anthropic-java` SDK. Live `claude-opus-4-8` only. Every call logged → `LlmInteraction` (synapse `log-interaction-details` parity). Each task has its own **frozen, prompt-cached** system prompt in `resources/prompts/`.
 
 ```java
 public interface ClaudeGateway {
@@ -607,7 +607,7 @@ Demo controls: advance-day · inject (optional).
 
 `DataSeeder implements CommandLineRunner` (empty DB), deterministic (fixed RNG seed + `DemoClock.today=2026-06-26`):
 1. **Catalog:** ~20 universities / ~40 courses (US/UK/Canada/Australia).
-2. **People:** 1 Manager · 3 Counsellors (incl. 1 `FINANCE_COUNSELLOR`) · **plus seeded Student logins**.
+2. **People:** 1 Manager · 1 Counsellor · **plus seeded Student logins**.
 3. **15 archetype students:** `JourneyGenerator` → realistic journey to the drop-off stage; `EventEmitter` writes typed signals; `ConversationScript` ◆ writes a short **authored transcript** into `ChatConversation`/`ChatMessage` and seeds `StudentInsight` exploration fields. (Transcript *content* is demo data — exactly like the journey data.)
 4. **Signal weights:** defaults from the research ranking + conversation weights.
 5. **REAL Claude pre-warm (per student, parallelised, bounded executor):**
@@ -625,7 +625,7 @@ Ordered by dependency; reordered so the **student hero** lands early. BE/FE note
 | # | Task | Goal | Files (create) | Depends | Output | Est |
 |---|---|---|---|---|---|---|
 | T0 | Repo + infra | one-command bring-up | `docker-compose.yml`, `README.md`, `.env.example` | — | Postgres reachable | 20m |
-| T1 | BE scaffold | app boots | `pom.xml`, `SdiApplication`, `application.yml`, `JacksonConfig`, `DemoClock`, `AsyncConfig` | T0 | 8080 up, connects PG | 40m |
+| T1 | BE scaffold | app boots | `pom.xml`, `SieApplication`, `application.yml`, `JacksonConfig`, `DemoClock`, `AsyncConfig` | T0 | 8080 up, connects PG | 40m |
 | T2 | Enums + common | shared types | `common/enums/*` (incl. AnswerConfidence/RecommendationStrength/ConcernLevel), `ApiException`, `GlobalExceptionHandler`, `Ids` | T1 | clean error JSON | 30m |
 | T3 | Entities (21) | JPA model incl. Chat*/StudentInsight | `entity/*` | T2 | ddl creates 21 tables | 1.25h |
 | T4 | Repositories | data access | `repository/*` + `findWithSignalsById` | T3 | save/find pass | 30m |

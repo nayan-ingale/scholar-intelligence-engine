@@ -1,4 +1,4 @@
-package com.leap.sdi.advisor;
+package com.leap.sie.advisor;
 
 /**
  * Scholar AI Advisor — Manual Conversation Test Scenarios
@@ -30,11 +30,11 @@ package com.leap.sdi.advisor;
  * message in the conversation history, MUST persist and be used in all subsequent replies.
  * The AI must NEVER ask for information the student already provided.
  *
- * @see com.leap.sdi.service.AdvisorService
- * @see com.leap.sdi.llm.AiGateway
- * @see com.leap.sdi.dto.llm.AdvisorTurnResult
- * @see com.leap.sdi.dto.llm.StudentProfile
- * @see com.leap.sdi.dto.llm.ConversationSignals
+ * @see com.leap.sie.service.AdvisorService
+ * @see com.leap.sie.llm.AiGateway
+ * @see com.leap.sie.dto.llm.AdvisorTurnResult
+ * @see com.leap.sie.dto.llm.StudentProfile
+ * @see com.leap.sie.dto.llm.ConversationSignals
  */
 public class AdvisorConversationScenarios {
 
@@ -1210,7 +1210,7 @@ public class AdvisorConversationScenarios {
         --------------------
         1. Start the backend:
            ./mvnw spring-boot:run -pl backend
-           (or run SdiApplication from your IDE)
+           (or run SieApplication from your IDE)
 
         2. Authenticate:
            POST /api/auth/login

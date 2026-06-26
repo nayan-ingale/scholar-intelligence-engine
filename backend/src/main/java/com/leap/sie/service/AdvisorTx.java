@@ -1,18 +1,18 @@
-package com.leap.sdi.service;
+package com.leap.sie.service;
 
-import com.leap.sdi.common.ApiException;
-import com.leap.sdi.dto.llm.ConversationSignals;
-import com.leap.sdi.entity.ChatConversation;
-import com.leap.sdi.entity.ChatMessage;
-import com.leap.sdi.entity.Student;
-import com.leap.sdi.entity.StudentInsight;
-import com.leap.sdi.entity.University;
-import com.leap.sdi.dto.llm.AdvisorTurnResult;
-import com.leap.sdi.repository.ChatConversationRepository;
-import com.leap.sdi.repository.ChatMessageRepository;
-import com.leap.sdi.repository.StudentInsightRepository;
-import com.leap.sdi.repository.StudentRepository;
-import com.leap.sdi.repository.UniversityRepository;
+import com.leap.sie.common.ApiException;
+import com.leap.sie.dto.llm.ConversationSignals;
+import com.leap.sie.entity.ChatConversation;
+import com.leap.sie.entity.ChatMessage;
+import com.leap.sie.entity.Student;
+import com.leap.sie.entity.StudentInsight;
+import com.leap.sie.entity.University;
+import com.leap.sie.dto.llm.AdvisorTurnResult;
+import com.leap.sie.repository.ChatConversationRepository;
+import com.leap.sie.repository.ChatMessageRepository;
+import com.leap.sie.repository.StudentInsightRepository;
+import com.leap.sie.repository.StudentRepository;
+import com.leap.sie.repository.UniversityRepository;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -98,23 +98,23 @@ public class AdvisorTx {
      */
     @Transactional(readOnly = true)
     public List<String> shortlistedCourseLabels(String studentId) {
-        com.leap.sdi.entity.Student student = students.findWithSignalsById(studentId).orElse(null);
+        com.leap.sie.entity.Student student = students.findWithSignalsById(studentId).orElse(null);
         if (student == null) {
             return List.of();
         }
         List<String> labels = new ArrayList<>();
         // Active shortlist first
-        for (com.leap.sdi.entity.ShortlistCollege sc : safeList(student.getShortlist())) {
+        for (com.leap.sie.entity.ShortlistCollege sc : safeList(student.getShortlist())) {
             if (!sc.isRemoved() && sc.getCourse() != null) {
                 labels.add(courseLabel(sc.getCourse(), "shortlisted"));
             }
         }
         // Liked courses (not already in shortlist by course id)
         java.util.Set<String> seen = new java.util.HashSet<>();
-        for (com.leap.sdi.entity.ShortlistCollege sc : safeList(student.getShortlist())) {
+        for (com.leap.sie.entity.ShortlistCollege sc : safeList(student.getShortlist())) {
             if (sc.getCourse() != null) seen.add(sc.getCourse().getId());
         }
-        for (com.leap.sdi.entity.LikedCourse lc : safeList(student.getLikedCourses())) {
+        for (com.leap.sie.entity.LikedCourse lc : safeList(student.getLikedCourses())) {
             if (lc.getCourse() != null && !seen.contains(lc.getCourse().getId())) {
                 labels.add(courseLabel(lc.getCourse(), "exploring"));
                 seen.add(lc.getCourse().getId());
@@ -123,11 +123,11 @@ public class AdvisorTx {
         return labels;
     }
 
-    private static String courseLabel(com.leap.sdi.entity.Course c, String status) {
+    private static String courseLabel(com.leap.sie.entity.Course c, String status) {
         StringBuilder sb = new StringBuilder();
         if (c.getDegreeLevel() != null) sb.append(c.getDegreeLevel()).append(' ');
         if (c.getName() != null) sb.append(c.getName());
-        com.leap.sdi.entity.University u = c.getUniversity();
+        com.leap.sie.entity.University u = c.getUniversity();
         if (u != null) {
             sb.append(" @ ").append(u.getName());
             if (u.getCountry() != null) sb.append(", ").append(u.getCountry());
@@ -152,7 +152,7 @@ public class AdvisorTx {
      * and return the MERGED profile (so the caller can match opportunities against it).
      */
     @Transactional
-    public com.leap.sdi.dto.llm.StudentProfile recordTurn(String conversationId, String studentId,
+    public com.leap.sie.dto.llm.StudentProfile recordTurn(String conversationId, String studentId,
                            String userText, AdvisorTurnResult result) {
         ChatConversation conv = conversations.findById(conversationId)
                 .orElseThrow(() -> ApiException.notFound("Conversation not found: " + conversationId));
@@ -182,9 +182,9 @@ public class AdvisorTx {
         return upsertInsight(studentId, result.signals(), result.profile());
     }
 
-    /** Upsert signals + merge the profile; returns the merged {@link com.leap.sdi.dto.llm.StudentProfile}. */
-    private com.leap.sdi.dto.llm.StudentProfile upsertInsight(String studentId, ConversationSignals s,
-                              com.leap.sdi.dto.llm.StudentProfile profile) {
+    /** Upsert signals + merge the profile; returns the merged {@link com.leap.sie.dto.llm.StudentProfile}. */
+    private com.leap.sie.dto.llm.StudentProfile upsertInsight(String studentId, ConversationSignals s,
+                              com.leap.sie.dto.llm.StudentProfile profile) {
         // DEMO-MODE intelligence extension: merge the profile even on a turn with no concern signals.
         if (s == null && profile == null) {
             return null;
@@ -198,7 +198,7 @@ public class AdvisorTx {
         });
         // Merge the new turn's profile into the stored one (non-null wins).
         if (profile != null) {
-            in.setProfile(com.leap.sdi.dto.llm.StudentProfile.merge(in.getProfile(), profile));
+            in.setProfile(com.leap.sie.dto.llm.StudentProfile.merge(in.getProfile(), profile));
         }
         if (s == null) {
             in.setUpdatedAt(Instant.now());
@@ -235,8 +235,8 @@ public class AdvisorTx {
      * {@code OpportunityEngine}. Returns {@code null} when nothing is contextually relevant.
      */
     @Transactional(readOnly = true)
-    public com.leap.sdi.dto.engine.ProductOpportunity recommendedOpportunity(
-            String studentId, com.leap.sdi.dto.llm.StudentProfile profile) {
+    public com.leap.sie.dto.engine.ProductOpportunity recommendedOpportunity(
+            String studentId, com.leap.sie.dto.llm.StudentProfile profile) {
         Student student = students.findWithSignalsById(studentId).orElse(null);
         if (student == null) {
             return null;

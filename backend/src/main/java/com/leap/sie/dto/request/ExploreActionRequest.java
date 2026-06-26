@@ -1,4 +1,4 @@
-package com.leap.sdi.dto.request;
+package com.leap.sie.dto.request;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import jakarta.validation.constraints.NotNull;

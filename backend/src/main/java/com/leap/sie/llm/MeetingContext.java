@@ -1,14 +1,14 @@
-package com.leap.sdi.llm;
+package com.leap.sie.llm;
 
-import com.leap.sdi.dto.engine.AlternativeUni;
-import com.leap.sdi.dto.engine.DeterministicDecision;
-import com.leap.sdi.dto.engine.ExpectationGap;
-import com.leap.sdi.dto.engine.ProductOpportunity;
-import com.leap.sdi.dto.llm.DecisionReasoning;
-import com.leap.sdi.dto.llm.StudentProfile;
-import com.leap.sdi.entity.ChatMessage;
-import com.leap.sdi.entity.Student;
-import com.leap.sdi.entity.StudentInsight;
+import com.leap.sie.dto.engine.AlternativeUni;
+import com.leap.sie.dto.engine.DeterministicDecision;
+import com.leap.sie.dto.engine.ExpectationGap;
+import com.leap.sie.dto.engine.ProductOpportunity;
+import com.leap.sie.dto.llm.DecisionReasoning;
+import com.leap.sie.dto.llm.StudentProfile;
+import com.leap.sie.entity.ChatMessage;
+import com.leap.sie.entity.Student;
+import com.leap.sie.entity.StudentInsight;
 
 import java.util.List;
 

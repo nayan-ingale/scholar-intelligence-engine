@@ -1,6 +1,6 @@
-package com.leap.sdi.repository;
+package com.leap.sie.repository;
 
-import com.leap.sdi.entity.ChatMessage;
+import com.leap.sie.entity.ChatMessage;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;

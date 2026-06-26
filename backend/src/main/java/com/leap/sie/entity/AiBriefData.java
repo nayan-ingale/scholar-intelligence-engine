@@ -1,9 +1,9 @@
-package com.leap.sdi.entity;
+package com.leap.sie.entity;
 
-import com.leap.sdi.dto.engine.AlternativeUni;
-import com.leap.sdi.dto.engine.ExpectationGap;
-import com.leap.sdi.dto.engine.ProductOpportunity;
-import com.leap.sdi.dto.llm.StudentProfile;
+import com.leap.sie.dto.engine.AlternativeUni;
+import com.leap.sie.dto.engine.ExpectationGap;
+import com.leap.sie.dto.engine.ProductOpportunity;
+import com.leap.sie.dto.llm.StudentProfile;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;

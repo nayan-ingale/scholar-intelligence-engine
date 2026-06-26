@@ -1,4 +1,4 @@
-# Scholar Decision Intelligence — Full Presentation
+# Scholar Intelligence Engine — Full Presentation
 
 > End-to-end slide content. Every feature. Every detail. Ready to drop into any deck tool.
 
@@ -20,7 +20,7 @@
 
 ## SLIDE 1 — Title
 
-**Headline:** Scholar Decision Intelligence
+**Headline:** Scholar Intelligence Engine
 **Subline:** AI-powered student understanding for every counsellor, every call
 
 ---
@@ -70,7 +70,7 @@
 
 ---
 
-## SLIDE 4 — What Scholar Decision Intelligence Does
+## SLIDE 4 — What Scholar Intelligence Engine Does
 
 **Headline:** One AI loop. Student to counsellor. Automatic.
 
@@ -636,9 +636,7 @@ Top 5 students ranked by readiness — the ones closest to converting right now.
 
 | Counsellor | Students | HOT | AT RISK |
 |---|---|---|---|
-| Rahul Verma | 8 | 2 | 1 |
-| Neha Sharma | 7 | 1 | 2 |
-| Sameer Khan (Finance) | 2 | 0 | 0 |
+| Neha Sharma | 16 | 3 | 3 |
 
 ---
 
@@ -867,8 +865,6 @@ Each student represents a real scenario counsellors face every day:
 | Student (Primary demo) | `aarav.student@sdi.demo` |
 | Student (Alt universities demo) | `anaya.student@sdi.demo` |
 | Counsellor | `neha.counsellor@sdi.demo` |
-| Counsellor | `rahul.counsellor@sdi.demo` |
-| Finance Counsellor | `sameer.finance@sdi.demo` |
 
 ---
 
@@ -902,4 +898,4 @@ Each student represents a real scenario counsellors face every day:
 
 ---
 
-> *Scholar Decision Intelligence — where every student conversation becomes counsellor intelligence.*
+> *Scholar Intelligence Engine — where every student conversation becomes counsellor intelligence.*

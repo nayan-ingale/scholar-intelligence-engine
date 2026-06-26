@@ -1,10 +1,10 @@
-package com.leap.sdi.service;
+package com.leap.sie.service;
 
-import com.leap.sdi.common.ApiException;
-import com.leap.sdi.entity.AppointmentEvent;
-import com.leap.sdi.entity.Milestone;
-import com.leap.sdi.entity.Student;
-import com.leap.sdi.repository.StudentRepository;
+import com.leap.sie.common.ApiException;
+import com.leap.sie.entity.AppointmentEvent;
+import com.leap.sie.entity.Milestone;
+import com.leap.sie.entity.Student;
+import com.leap.sie.repository.StudentRepository;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 

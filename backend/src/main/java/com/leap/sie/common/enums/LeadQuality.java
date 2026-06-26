@@ -1,4 +1,4 @@
-package com.leap.sdi.common.enums;
+package com.leap.sie.common.enums;
 
 /** Coarse lead-quality classification for a student. */
 public enum LeadQuality {

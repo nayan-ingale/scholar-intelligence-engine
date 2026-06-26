@@ -1,4 +1,4 @@
-# CHANGELOG — Scholar Decision Intelligence
+# CHANGELOG — Scholar Intelligence Engine
 
 Build status board (maintained by the CTO after every milestone). Demo-critical path:
 **Student Login → Explore → Leap Advisor → Live signals → Book → Decision Engine → AI Brief → Counsellor Workspace → end-to-end.**

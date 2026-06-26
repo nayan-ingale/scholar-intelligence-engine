@@ -5,4 +5,4 @@
  *
  * <p>Foundation phase intentionally leaves this package empty (this marker only).
  */
-package com.leap.sdi.security;
+package com.leap.sie.security;

@@ -1,4 +1,4 @@
-package com.leap.sdi.common.enums;
+package com.leap.sie.common.enums;
 
 /**
  * Readiness band derived from the 0–100 engine score.

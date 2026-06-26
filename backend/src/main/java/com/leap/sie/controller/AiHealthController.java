@@ -1,6 +1,6 @@
-package com.leap.sdi.controller;
+package com.leap.sie.controller;
 
-import com.leap.sdi.config.AiGatewayConfig.AiGatewayProperties;
+import com.leap.sie.config.AiGatewayConfig.AiGatewayProperties;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;

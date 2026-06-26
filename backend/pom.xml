@@ -11,11 +11,11 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.leap.sdi</groupId>
-    <artifactId>scholar-decision-intelligence</artifactId>
+    <groupId>com.leap.sie</groupId>
+    <artifactId>scholar-intelligence-engine</artifactId>
     <version>0.1.0-SNAPSHOT</version>
-    <name>scholar-decision-intelligence</name>
-    <description>Scholar Decision Intelligence — backend (Spring Boot)</description>
+    <name>scholar-intelligence-engine</name>
+    <description>Scholar Intelligence Engine — backend (Spring Boot)</description>
 
     <properties>
         <!-- Toolchain-verified on this machine: JDK 17 (Java 21 not installed). -->

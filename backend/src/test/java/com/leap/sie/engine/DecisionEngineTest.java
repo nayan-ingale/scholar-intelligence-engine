@@ -1,14 +1,14 @@
-package com.leap.sdi.engine;
+package com.leap.sie.engine;
 
-import com.leap.sdi.common.enums.BlockerType;
-import com.leap.sdi.common.enums.Channel;
-import com.leap.sdi.common.enums.ConcernLevel;
-import com.leap.sdi.common.enums.Owner;
-import com.leap.sdi.common.enums.ReadinessBand;
-import com.leap.sdi.common.enums.Stage;
-import com.leap.sdi.dto.engine.DecisionContext;
-import com.leap.sdi.dto.engine.DeterministicDecision;
-import com.leap.sdi.entity.StudentInsight;
+import com.leap.sie.common.enums.BlockerType;
+import com.leap.sie.common.enums.Channel;
+import com.leap.sie.common.enums.ConcernLevel;
+import com.leap.sie.common.enums.Owner;
+import com.leap.sie.common.enums.ReadinessBand;
+import com.leap.sie.common.enums.Stage;
+import com.leap.sie.dto.engine.DecisionContext;
+import com.leap.sie.dto.engine.DeterministicDecision;
+import com.leap.sie.entity.StudentInsight;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;

@@ -1,12 +1,12 @@
-package com.leap.sdi.engine;
+package com.leap.sie.engine;
 
-import com.leap.sdi.common.enums.MatchLevel;
-import com.leap.sdi.common.enums.OpportunityType;
-import com.leap.sdi.dto.engine.AlternativeUni;
-import com.leap.sdi.dto.engine.ExpectationGap;
-import com.leap.sdi.dto.engine.ProductOpportunity;
-import com.leap.sdi.dto.llm.StudentProfile;
-import com.leap.sdi.entity.University;
+import com.leap.sie.common.enums.MatchLevel;
+import com.leap.sie.common.enums.OpportunityType;
+import com.leap.sie.dto.engine.AlternativeUni;
+import com.leap.sie.dto.engine.ExpectationGap;
+import com.leap.sie.dto.engine.ProductOpportunity;
+import com.leap.sie.dto.llm.StudentProfile;
+import com.leap.sie.entity.University;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;

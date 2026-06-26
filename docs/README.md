@@ -1,6 +1,6 @@
 # Docs
 
-Documentation for **Scholar Decision Intelligence**. Start at the root [`README.md`](../README.md).
+Documentation for **Scholar Intelligence Engine**. Start at the root [`README.md`](../README.md).
 
 | File | What it is |
 |---|---|

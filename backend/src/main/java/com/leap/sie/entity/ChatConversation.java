@@ -1,6 +1,6 @@
-package com.leap.sdi.entity;
+package com.leap.sie.entity;
 
-import com.leap.sdi.common.Ids;
+import com.leap.sie.common.Ids;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;

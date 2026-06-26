@@ -1,16 +1,16 @@
-package com.leap.sdi.service;
+package com.leap.sie.service;
 
-import com.leap.sdi.common.ApiException;
-import com.leap.sdi.common.enums.Role;
-import com.leap.sdi.common.enums.Stage;
-import com.leap.sdi.dto.response.LoginResponse;
-import com.leap.sdi.entity.Counsellor;
-import com.leap.sdi.entity.Manager;
-import com.leap.sdi.entity.Student;
-import com.leap.sdi.repository.CounsellorRepository;
-import com.leap.sdi.repository.ManagerRepository;
-import com.leap.sdi.repository.StudentRepository;
-import com.leap.sdi.security.JwtService;
+import com.leap.sie.common.ApiException;
+import com.leap.sie.common.enums.Role;
+import com.leap.sie.common.enums.Stage;
+import com.leap.sie.dto.response.LoginResponse;
+import com.leap.sie.entity.Counsellor;
+import com.leap.sie.entity.Manager;
+import com.leap.sie.entity.Student;
+import com.leap.sie.repository.CounsellorRepository;
+import com.leap.sie.repository.ManagerRepository;
+import com.leap.sie.repository.StudentRepository;
+import com.leap.sie.security.JwtService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -66,7 +66,7 @@ public class AuthService {
         s.setName(displayName(email));
         s.setEmail(email);
         s.setStage(Stage.EXPLORING);
-        counsellors.findByEmail("rahul.counsellor@sdi.demo")
+        counsellors.findByEmail("neha.counsellor@sdi.demo")
                 .or(() -> counsellors.findAll().stream().findFirst())
                 .ifPresent(s::setCounsellor);
         return students.save(s);

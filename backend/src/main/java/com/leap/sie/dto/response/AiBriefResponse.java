@@ -1,9 +1,9 @@
-package com.leap.sdi.dto.response;
+package com.leap.sie.dto.response;
 
-import com.leap.sdi.dto.engine.AlternativeUni;
-import com.leap.sdi.dto.engine.ExpectationGap;
-import com.leap.sdi.dto.engine.ProductOpportunity;
-import com.leap.sdi.dto.llm.StudentProfile;
+import com.leap.sie.dto.engine.AlternativeUni;
+import com.leap.sie.dto.engine.ExpectationGap;
+import com.leap.sie.dto.engine.ProductOpportunity;
+import com.leap.sie.dto.llm.StudentProfile;
 
 import java.time.Instant;
 import java.util.List;

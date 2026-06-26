@@ -1,4 +1,4 @@
-package com.leap.sdi.config;
+package com.leap.sie.config;
 
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.MapperFeature;

@@ -1,6 +1,6 @@
 spring:
   application:
-    name: scholar-decision-intelligence
+    name: scholar-intelligence-engine
   datasource:
     url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/sdi}
     username: ${DATABASE_USER:sdi}
@@ -30,7 +30,7 @@ demo:
   # Mutable "today" for the demo clock; advance-day mutates it at runtime.
   today: 2026-06-26
 
-sdi:
+sie:
   # full = 15 archetype students + real AI pre-warm; lite = 5 students (fast dev loop).
   seed-mode: full
 

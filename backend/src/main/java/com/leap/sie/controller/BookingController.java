@@ -1,8 +1,8 @@
-package com.leap.sdi.controller;
+package com.leap.sie.controller;
 
-import com.leap.sdi.dto.request.BookingRequest;
-import com.leap.sdi.security.CurrentUser;
-import com.leap.sdi.service.BookingService;
+import com.leap.sie.dto.request.BookingRequest;
+import com.leap.sie.security.CurrentUser;
+import com.leap.sie.service.BookingService;
 import jakarta.validation.Valid;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.PostMapping;

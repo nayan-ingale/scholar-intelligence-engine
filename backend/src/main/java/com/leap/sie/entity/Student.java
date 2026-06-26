@@ -1,8 +1,8 @@
-package com.leap.sdi.entity;
+package com.leap.sie.entity;
 
-import com.leap.sdi.common.Ids;
-import com.leap.sdi.common.enums.LeadQuality;
-import com.leap.sdi.common.enums.Stage;
+import com.leap.sie.common.Ids;
+import com.leap.sie.common.enums.LeadQuality;
+import com.leap.sie.common.enums.Stage;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

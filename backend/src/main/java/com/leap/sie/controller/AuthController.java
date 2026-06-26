@@ -1,8 +1,8 @@
-package com.leap.sdi.controller;
+package com.leap.sie.controller;
 
-import com.leap.sdi.dto.request.LoginRequest;
-import com.leap.sdi.dto.response.LoginResponse;
-import com.leap.sdi.service.AuthService;
+import com.leap.sie.dto.request.LoginRequest;
+import com.leap.sie.dto.response.LoginResponse;
+import com.leap.sie.service.AuthService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;

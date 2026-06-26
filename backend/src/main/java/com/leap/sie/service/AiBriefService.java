@@ -1,9 +1,9 @@
-package com.leap.sdi.service;
+package com.leap.sie.service;
 
-import com.leap.sdi.dto.llm.AiBrief;
-import com.leap.sdi.entity.AiBriefData;
-import com.leap.sdi.llm.AiGateway;
-import com.leap.sdi.llm.MeetingContext;
+import com.leap.sie.dto.llm.AiBrief;
+import com.leap.sie.entity.AiBriefData;
+import com.leap.sie.llm.AiGateway;
+import com.leap.sie.llm.MeetingContext;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;

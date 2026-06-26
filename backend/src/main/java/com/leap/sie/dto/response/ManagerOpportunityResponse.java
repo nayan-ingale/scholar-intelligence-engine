@@ -1,7 +1,7 @@
-package com.leap.sdi.dto.response;
+package com.leap.sie.dto.response;
 
-import com.leap.sdi.common.enums.BlockerType;
-import com.leap.sdi.common.enums.ReadinessBand;
+import com.leap.sie.common.enums.BlockerType;
+import com.leap.sie.common.enums.ReadinessBand;
 
 import java.util.List;
 

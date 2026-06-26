@@ -1,7 +1,7 @@
-package com.leap.sdi.dto.response;
+package com.leap.sie.dto.response;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.leap.sdi.common.enums.Stage;
+import com.leap.sie.common.enums.Stage;
 
 import java.util.List;
 

@@ -1,4 +1,4 @@
-package com.leap.sdi.engine;
+package com.leap.sie.engine;
 
 /**
  * Canonical weight keys for the deterministic engine's weighted sum (LLD §12).

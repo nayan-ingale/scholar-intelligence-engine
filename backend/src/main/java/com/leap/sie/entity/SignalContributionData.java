@@ -1,4 +1,4 @@
-package com.leap.sdi.entity;
+package com.leap.sie.entity;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

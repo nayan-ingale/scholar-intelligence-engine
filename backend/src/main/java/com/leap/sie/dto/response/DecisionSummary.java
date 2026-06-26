@@ -1,8 +1,8 @@
-package com.leap.sdi.dto.response;
+package com.leap.sie.dto.response;
 
-import com.leap.sdi.common.enums.BlockerType;
-import com.leap.sdi.common.enums.Owner;
-import com.leap.sdi.common.enums.ReadinessBand;
+import com.leap.sie.common.enums.BlockerType;
+import com.leap.sie.common.enums.Owner;
+import com.leap.sie.common.enums.ReadinessBand;
 
 /** Lightweight decision row for the counsellor brief queue (LLD §9). */
 public record DecisionSummary(

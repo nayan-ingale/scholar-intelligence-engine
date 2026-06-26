@@ -35,8 +35,8 @@ const mono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Scholar Decision Intelligence",
-    template: "%s · Scholar Decision Intelligence",
+    default: "Scholar Intelligence Engine",
+    template: "%s · Scholar Intelligence Engine",
   },
   description:
     "An AI decision layer for the Leap student funnel — one student conversation powers intelligence across the org.",

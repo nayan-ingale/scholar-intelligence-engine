@@ -1,10 +1,10 @@
-package com.leap.sdi.dto.llm;
+package com.leap.sie.dto.llm;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonPropertyDescription;
-import com.leap.sdi.dto.engine.AlternativeUni;
-import com.leap.sdi.dto.engine.ExpectationGap;
-import com.leap.sdi.dto.engine.ProductOpportunity;
+import com.leap.sie.dto.engine.AlternativeUni;
+import com.leap.sie.dto.engine.ExpectationGap;
+import com.leap.sie.dto.engine.ProductOpportunity;
 
 import java.util.List;
 

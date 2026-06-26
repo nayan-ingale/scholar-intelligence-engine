@@ -1,10 +1,10 @@
-package com.leap.sdi.entity;
+package com.leap.sie.entity;
 
-import com.leap.sdi.common.Ids;
-import com.leap.sdi.common.enums.BlockerType;
-import com.leap.sdi.common.enums.Channel;
-import com.leap.sdi.common.enums.Owner;
-import com.leap.sdi.common.enums.ReadinessBand;
+import com.leap.sie.common.Ids;
+import com.leap.sie.common.enums.BlockerType;
+import com.leap.sie.common.enums.Channel;
+import com.leap.sie.common.enums.Owner;
+import com.leap.sie.common.enums.ReadinessBand;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

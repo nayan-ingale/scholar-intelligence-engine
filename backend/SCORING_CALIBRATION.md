@@ -1,4 +1,4 @@
-# Scholar Decision Intelligence — Scoring Calibration Reference
+# Scholar Intelligence Engine — Scoring Calibration Reference
 
 **Audience:** counsellors and founders. **Purpose:** explain every number the Decision Engine
 produces, exactly how it is computed, and where the line sits between what the AI does and what

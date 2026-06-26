@@ -1,9 +1,9 @@
-package com.leap.sdi.seed;
+package com.leap.sie.seed;
 
-import com.leap.sdi.common.enums.ConcernLevel;
-import com.leap.sdi.common.enums.LeadQuality;
-import com.leap.sdi.common.enums.Stage;
-import com.leap.sdi.dto.llm.StudentProfile;
+import com.leap.sie.common.enums.ConcernLevel;
+import com.leap.sie.common.enums.LeadQuality;
+import com.leap.sie.common.enums.Stage;
+import com.leap.sie.dto.llm.StudentProfile;
 
 import java.util.List;
 

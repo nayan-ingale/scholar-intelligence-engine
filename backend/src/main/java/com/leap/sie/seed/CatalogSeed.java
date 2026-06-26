@@ -1,7 +1,7 @@
-package com.leap.sdi.seed;
+package com.leap.sie.seed;
 
-import com.leap.sdi.entity.Course;
-import com.leap.sdi.entity.University;
+import com.leap.sie.entity.Course;
+import com.leap.sie.entity.University;
 
 import java.util.ArrayList;
 import java.util.List;

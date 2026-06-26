@@ -1,22 +1,22 @@
-package com.leap.sdi.llm;
+package com.leap.sie.llm;
 
-import com.leap.sdi.config.AiGatewayConfig;
-import com.leap.sdi.dto.engine.DecisionContext;
-import com.leap.sdi.dto.engine.DeterministicDecision;
-import com.leap.sdi.dto.engine.SignalContribution;
-import com.leap.sdi.dto.llm.AdvisorTurnResult;
-import com.leap.sdi.dto.llm.AiBrief;
-import com.leap.sdi.dto.llm.DecisionReasoning;
-import com.leap.sdi.common.enums.BlockerType;
-import com.leap.sdi.common.enums.Channel;
-import com.leap.sdi.common.enums.Owner;
-import com.leap.sdi.common.enums.ReadinessBand;
-import com.leap.sdi.common.enums.Stage;
-import com.leap.sdi.entity.ChatMessage;
-import com.leap.sdi.entity.LlmInteraction;
-import com.leap.sdi.entity.Student;
-import com.leap.sdi.entity.University;
-import com.leap.sdi.repository.LlmInteractionRepository;
+import com.leap.sie.config.AiGatewayConfig;
+import com.leap.sie.dto.engine.DecisionContext;
+import com.leap.sie.dto.engine.DeterministicDecision;
+import com.leap.sie.dto.engine.SignalContribution;
+import com.leap.sie.dto.llm.AdvisorTurnResult;
+import com.leap.sie.dto.llm.AiBrief;
+import com.leap.sie.dto.llm.DecisionReasoning;
+import com.leap.sie.common.enums.BlockerType;
+import com.leap.sie.common.enums.Channel;
+import com.leap.sie.common.enums.Owner;
+import com.leap.sie.common.enums.ReadinessBand;
+import com.leap.sie.common.enums.Stage;
+import com.leap.sie.entity.ChatMessage;
+import com.leap.sie.entity.LlmInteraction;
+import com.leap.sie.entity.Student;
+import com.leap.sie.entity.University;
+import com.leap.sie.repository.LlmInteractionRepository;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -63,7 +63,7 @@ class AiGatewayLiveProbeTest {
     @SpringBootConfiguration
     @Import({
             org.springframework.boot.autoconfigure.jackson.JacksonAutoConfiguration.class,
-            com.leap.sdi.config.JacksonConfig.class,
+            com.leap.sie.config.JacksonConfig.class,
             AiGatewayConfig.class, PromptBuilder.class, ResponseNormalizer.class, AiGatewayService.class
     })
     static class ProbeContext {

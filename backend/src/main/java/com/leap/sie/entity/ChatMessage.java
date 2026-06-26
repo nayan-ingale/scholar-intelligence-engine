@@ -1,8 +1,8 @@
-package com.leap.sdi.entity;
+package com.leap.sie.entity;
 
-import com.leap.sdi.common.Ids;
-import com.leap.sdi.common.enums.AnswerConfidence;
-import com.leap.sdi.common.enums.RecommendationStrength;
+import com.leap.sie.common.Ids;
+import com.leap.sie.common.enums.AnswerConfidence;
+import com.leap.sie.common.enums.RecommendationStrength;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

@@ -1,6 +1,6 @@
-package com.leap.sdi.dto.request;
+package com.leap.sie.dto.request;
 
-import com.leap.sdi.common.enums.InjectSignalType;
+import com.leap.sie.common.enums.InjectSignalType;
 import jakarta.validation.constraints.NotNull;
 
 /**

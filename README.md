@@ -1,9 +1,9 @@
-# Scholar Decision Intelligence
+# Scholar Intelligence Engine
 
 > **One student conversation becomes intelligence across the org.**
 > A student chats with an AI advisor → the platform turns that conversation into behavioural signals → a **deterministic Decision Engine + LLM reasoning** produces an **AI Brief and a readiness score** for the counsellor → opportunity insight for the manager → and every recorded outcome makes the next recommendation sharper.
 
-**The one-line story:** *Today, counsellors spend the first 20 minutes of every call working out who the student even is. Scholar Decision Intelligence gives those 20 minutes back — so they spend them actually helping.*
+**The one-line story:** *Today, counsellors spend the first 20 minutes of every call working out who the student even is. Scholar Intelligence Engine gives those 20 minutes back — so they spend them actually helping.*
 
 <p>
   <img alt="Next.js 14" src="https://img.shields.io/badge/Next.js-14-000000?logo=next.js&logoColor=white">
@@ -142,12 +142,11 @@ Demo controls (advance-day / inject signals) are hidden unless `NEXT_PUBLIC_DEMO
 |---|---|
 | Student | `aarav.student@sdi.demo` |
 | Counsellor | `neha.counsellor@sdi.demo` |
-| Finance counsellor | `sameer.finance@sdi.demo` |
 
 ## Project structure
 
 ```
-scholar-decision-intelligence/
+scholar-intelligence-engine/
 ├── frontend/                 # Next.js 14 app (student + counsellor + manager)
 ├── backend/                  # Spring Boot API, Decision Engine, AI gateway, seeders
 ├── docs/

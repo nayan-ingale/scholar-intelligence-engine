@@ -1,6 +1,6 @@
-package com.leap.sdi.repository;
+package com.leap.sie.repository;
 
-import com.leap.sdi.entity.Decision;
+import com.leap.sie.entity.Decision;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.time.LocalDate;

@@ -1,7 +1,7 @@
-package com.leap.sdi.dto.response;
+package com.leap.sie.dto.response;
 
-import com.leap.sdi.common.enums.AnswerConfidence;
-import com.leap.sdi.common.enums.RecommendationStrength;
+import com.leap.sie.common.enums.AnswerConfidence;
+import com.leap.sie.common.enums.RecommendationStrength;
 
 import java.time.Instant;
 

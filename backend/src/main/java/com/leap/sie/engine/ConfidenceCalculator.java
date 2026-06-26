@@ -1,9 +1,9 @@
-package com.leap.sdi.engine;
+package com.leap.sie.engine;
 
-import com.leap.sdi.common.enums.BlockerType;
-import com.leap.sdi.dto.engine.DecisionContext;
-import com.leap.sdi.dto.llm.StudentProfile;
-import com.leap.sdi.entity.StudentInsight;
+import com.leap.sie.common.enums.BlockerType;
+import com.leap.sie.dto.engine.DecisionContext;
+import com.leap.sie.dto.llm.StudentProfile;
+import com.leap.sie.entity.StudentInsight;
 
 /**
  * Deterministic CONFIDENCE — "how well we understand this student" (0–100), PURE — no Spring,

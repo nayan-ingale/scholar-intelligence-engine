@@ -1,24 +1,24 @@
-package com.leap.sdi.seed;
+package com.leap.sie.seed;
 
-import com.leap.sdi.common.enums.Role;
-import com.leap.sdi.config.DemoClock;
-import com.leap.sdi.entity.ChatConversation;
-import com.leap.sdi.entity.Counsellor;
-import com.leap.sdi.entity.Course;
-import com.leap.sdi.entity.Manager;
-import com.leap.sdi.entity.SignalWeight;
-import com.leap.sdi.entity.Student;
-import com.leap.sdi.entity.StudentInsight;
-import com.leap.sdi.entity.University;
-import com.leap.sdi.llm.AiGateway;
-import com.leap.sdi.repository.ChatConversationRepository;
-import com.leap.sdi.repository.CounsellorRepository;
-import com.leap.sdi.repository.CourseRepository;
-import com.leap.sdi.repository.ManagerRepository;
-import com.leap.sdi.repository.SignalWeightRepository;
-import com.leap.sdi.repository.StudentRepository;
-import com.leap.sdi.repository.UniversityRepository;
-import com.leap.sdi.service.SignalWeightProvider;
+import com.leap.sie.common.enums.Role;
+import com.leap.sie.config.DemoClock;
+import com.leap.sie.entity.ChatConversation;
+import com.leap.sie.entity.Counsellor;
+import com.leap.sie.entity.Course;
+import com.leap.sie.entity.Manager;
+import com.leap.sie.entity.SignalWeight;
+import com.leap.sie.entity.Student;
+import com.leap.sie.entity.StudentInsight;
+import com.leap.sie.entity.University;
+import com.leap.sie.llm.AiGateway;
+import com.leap.sie.repository.ChatConversationRepository;
+import com.leap.sie.repository.CounsellorRepository;
+import com.leap.sie.repository.CourseRepository;
+import com.leap.sie.repository.ManagerRepository;
+import com.leap.sie.repository.SignalWeightRepository;
+import com.leap.sie.repository.StudentRepository;
+import com.leap.sie.repository.UniversityRepository;
+import com.leap.sie.service.SignalWeightProvider;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -38,7 +38,7 @@ import java.util.concurrent.Executor;
 /**
  * Seeds the whole demo world on boot (LLD §20) — only when the DB is empty. Deterministic: a fixed
  * RNG seed + {@code DemoClock.today}. Creates the catalog (~20 universities / ~40 courses), people
- * (1 Manager, 3 Counsellors incl. 1 FINANCE_COUNSELLOR, each with a seeded login), the 15 archetype
+ * (1 Manager, 1 Counsellor, each with a seeded login), the 15 archetype
  * students with journeys + transcripts + insights, and the default signal weights.
  *
  * <p><b>Pre-warm (LLD §20.5):</b> if the AI Gateway is configured, run REAL AI per
@@ -46,7 +46,7 @@ import java.util.concurrent.Executor;
  * {@code decisionReasoning} → Decision, {@code aiBriefPreparation} → AI Brief. If NOT configured,
  * the pre-warm is SKIPPED with a clear WARNING — the full world is still created and decisions/AI
  * briefs compute live on first view once it is set. Reasoning is never fabricated. Honors
- * {@code SDI_SEED_MODE=lite}.
+ * {@code SIE_SEED_MODE=lite}.
  */
 @Component
 public class DataSeeder implements CommandLineRunner {
@@ -66,7 +66,7 @@ public class DataSeeder implements CommandLineRunner {
     private final Prewarmer prewarmer;
     private final Executor prewarmExecutor;
 
-    @Value("${sdi.seed-mode:full}")
+    @Value("${sie.seed-mode:full}")
     private String seedMode;
 
     public DataSeeder(ManagerRepository managers, CounsellorRepository counsellors,
@@ -91,17 +91,17 @@ public class DataSeeder implements CommandLineRunner {
     @Override
     public void run(String... args) {
         if (students.count() > 0) {
-            log.info("SDI seed: DB already populated ({} students) — skipping seed.", students.count());
+            log.info("SIE seed: DB already populated ({} students) — skipping seed.", students.count());
             return;
         }
         boolean lite = "lite".equalsIgnoreCase(seedMode);
         List<Archetype> archetypes = lite ? Archetypes.lite() : Archetypes.all();
-        log.info("SDI seed: creating the demo world (mode={}, {} students)...", seedMode, archetypes.size());
+        log.info("SIE seed: creating the demo world (mode={}, {} students)...", seedMode, archetypes.size());
 
         List<String> studentIds = createWorld(archetypes);
 
         if (claude.isAvailable()) {
-            log.info("SDI seed: AI Gateway configured — pre-warming {} students with REAL AI "
+            log.info("SIE seed: AI Gateway configured — pre-warming {} students with REAL AI "
                     + "(extraction + decision + AI brief), parallelised...", studentIds.size());
             prewarm(studentIds);
         } else {
@@ -111,7 +111,7 @@ public class DataSeeder implements CommandLineRunner {
                     + "compute LIVE on first view once it is set. No reasoning is fabricated.");
             log.warn("================================================================================");
         }
-        log.info("SDI seed: done. Seeded logins are listed in the README / startup banner.");
+        log.info("SIE seed: done. Seeded logins are listed in the README / startup banner.");
         logSeededLogins(archetypes);
     }
 
@@ -132,21 +132,16 @@ public class DataSeeder implements CommandLineRunner {
             }
         }
 
-        // People: 1 manager, 3 counsellors (1 finance), each with a seeded login email.
+        // People: 1 manager, 1 counsellor (the whole roster), each with a seeded login email.
         Manager manager = new Manager();
         manager.setName("Priya Menon");
         manager.setEmail("priya.manager@sdi.demo");
         managers.save(manager);
 
-        Counsellor c1 = counsellor("Rahul Verma", "rahul.counsellor@sdi.demo", Role.COUNSELLOR, manager);
-        Counsellor c2 = counsellor("Neha Sharma", "neha.counsellor@sdi.demo", Role.COUNSELLOR, manager);
-        Counsellor finance = counsellor("Sameer Khan", "sameer.finance@sdi.demo",
-                Role.FINANCE_COUNSELLOR, manager);
-        List<Counsellor> roster = List.of(c1, c2, finance);
+        Counsellor neha = counsellor("Neha Sharma", "neha.counsellor@sdi.demo", Role.COUNSELLOR, manager);
 
         // Students.
         List<String> ids = new ArrayList<>();
-        int i = 0;
         for (Archetype arch : archetypes) {
             Random rng = new Random(RNG_SEED + arch.key().hashCode());
             Student student = new Student();
@@ -158,11 +153,8 @@ public class DataSeeder implements CommandLineRunner {
             student.setTargetCountry(arch.targetCountry());
             student.setTargetCourse(arch.targetCourse());
             student.setBudgetLpa(arch.budgetLpa());
-            // Finance-blocker students go to the finance counsellor; others round-robin.
-            Counsellor owner = "financial_concern".equals(arch.key())
-                    || "scholarship_seeker".equals(arch.key())
-                    ? finance : roster.get(i % 2);
-            student.setCounsellor(owner);
+            // Single-counsellor roster: every student is assigned to Neha.
+            student.setCounsellor(neha);
 
             LocalDate today = clock.today();
             JourneyGenerator.generate(student, today, rng);
@@ -177,7 +169,6 @@ public class DataSeeder implements CommandLineRunner {
             conversations.save(conv);
 
             ids.add(saved.getId());
-            i++;
         }
         return ids;
     }
@@ -191,7 +182,7 @@ public class DataSeeder implements CommandLineRunner {
         try {
             CompletableFuture.allOf(futures.toArray(new CompletableFuture[0])).join();
         } catch (RuntimeException e) {
-            log.warn("SDI seed: some pre-warm tasks failed: {} (decisions will recompute live).",
+            log.warn("SIE seed: some pre-warm tasks failed: {} (decisions will recompute live).",
                     e.getMessage());
         }
     }
@@ -220,8 +211,7 @@ public class DataSeeder implements CommandLineRunner {
     private void logSeededLogins(List<Archetype> archetypes) {
         StringBuilder sb = new StringBuilder("\nSeeded logins (email-only):\n");
         sb.append("  MANAGER     : priya.manager@sdi.demo\n");
-        sb.append("  COUNSELLOR  : rahul.counsellor@sdi.demo, neha.counsellor@sdi.demo\n");
-        sb.append("  FINANCE     : sameer.finance@sdi.demo\n");
+        sb.append("  COUNSELLOR  : neha.counsellor@sdi.demo\n");
         sb.append("  STUDENTS    :\n");
         for (Archetype a : archetypes) {
             sb.append("    - ").append(a.email()).append("  (").append(a.name()).append(")\n");

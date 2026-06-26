@@ -1,4 +1,4 @@
-package com.leap.sdi.common.enums;
+package com.leap.sie.common.enums;
 
 /**
  * The kind of Leap product opportunity the {@code OpportunityEngine} can surface

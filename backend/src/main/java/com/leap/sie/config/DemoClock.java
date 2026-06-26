@@ -1,4 +1,4 @@
-package com.leap.sdi.config;
+package com.leap.sie.config;
 
 import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Value;

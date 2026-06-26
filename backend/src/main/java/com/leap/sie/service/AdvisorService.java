@@ -1,15 +1,15 @@
-package com.leap.sdi.service;
+package com.leap.sie.service;
 
-import com.leap.sdi.common.ApiException;
-import com.leap.sdi.dto.llm.AdvisorTurnResult;
-import com.leap.sdi.dto.response.AdvisorSignalsDigest;
-import com.leap.sdi.dto.response.AdvisorTurnResponse;
-import com.leap.sdi.entity.ChatConversation;
-import com.leap.sdi.entity.ChatMessage;
-import com.leap.sdi.entity.StudentInsight;
-import com.leap.sdi.entity.University;
-import com.leap.sdi.common.enums.RecommendationStrength;
-import com.leap.sdi.llm.AiGateway;
+import com.leap.sie.common.ApiException;
+import com.leap.sie.dto.llm.AdvisorTurnResult;
+import com.leap.sie.dto.response.AdvisorSignalsDigest;
+import com.leap.sie.dto.response.AdvisorTurnResponse;
+import com.leap.sie.entity.ChatConversation;
+import com.leap.sie.entity.ChatMessage;
+import com.leap.sie.entity.StudentInsight;
+import com.leap.sie.entity.University;
+import com.leap.sie.common.enums.RecommendationStrength;
+import com.leap.sie.llm.AiGateway;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
@@ -40,8 +40,8 @@ public class AdvisorService {
         StudentInsight insight = tx.insightSnapshot(studentId);
         // DEMO-MODE intelligence extension: match the opportunity off the persisted profile so the
         // "Learn with Leap" card hydrates on load too (null when not relevant).
-        com.leap.sdi.dto.llm.StudentProfile profile = insight == null ? null : insight.getProfile();
-        com.leap.sdi.dto.engine.ProductOpportunity opportunity =
+        com.leap.sie.dto.llm.StudentProfile profile = insight == null ? null : insight.getProfile();
+        com.leap.sie.dto.engine.ProductOpportunity opportunity =
                 tx.recommendedOpportunity(studentId, profile);
         return new Conversation(conv.getId(), tx.history(conv.getId()), insight, opportunity);
     }
@@ -62,10 +62,10 @@ public class AdvisorService {
         AdvisorTurnResult result = claude.advisorTurn(history, insight, context, shortlistedCourses, text);
 
         // Persist + merge; the merged profile drives the live Student Profile panel + opportunity match.
-        com.leap.sdi.dto.llm.StudentProfile mergedProfile =
+        com.leap.sie.dto.llm.StudentProfile mergedProfile =
                 tx.recordTurn(conversationId, studentId, text, result);
         // DEMO-MODE intelligence extension: match a Leap product opportunity (null when not relevant).
-        com.leap.sdi.dto.engine.ProductOpportunity opportunity =
+        com.leap.sie.dto.engine.ProductOpportunity opportunity =
                 tx.recommendedOpportunity(studentId, mergedProfile);
 
         RecommendationStrength strength = result.recommendationStrength() == null
@@ -82,6 +82,6 @@ public class AdvisorService {
      * and the matched {@code recommendedOpportunity}, may be null — DEMO-MODE extension).
      */
     public record Conversation(String conversationId, List<ChatMessage> messages, StudentInsight insight,
-                               com.leap.sdi.dto.engine.ProductOpportunity recommendedOpportunity) {
+                               com.leap.sie.dto.engine.ProductOpportunity recommendedOpportunity) {
     }
 }

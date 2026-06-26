@@ -1,5 +1,5 @@
 /**
- * Scholar Decision Intelligence — Frontend Type Contracts
+ * Scholar Intelligence Engine — Frontend Type Contracts
  * =============================================================================
  * TypeScript mirrors of the backend DTOs (LLD §8 API contracts / §9 DTOs).
  * This file is the SOURCE OF TRUTH the Wave-2 page agents consume — they import
@@ -22,7 +22,7 @@
  */
 
 /* ===========================================================================
- * Enums / unions (mirror com.leap.sdi.common.enums)
+ * Enums / unions (mirror com.leap.sie.common.enums)
  * ======================================================================== */
 
 export type Role = "STUDENT" | "COUNSELLOR";

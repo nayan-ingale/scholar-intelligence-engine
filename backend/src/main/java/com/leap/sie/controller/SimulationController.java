@@ -1,7 +1,7 @@
-package com.leap.sdi.controller;
+package com.leap.sie.controller;
 
-import com.leap.sdi.dto.request.InjectRequest;
-import com.leap.sdi.service.SimulationService;
+import com.leap.sie.dto.request.InjectRequest;
+import com.leap.sie.service.SimulationService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;

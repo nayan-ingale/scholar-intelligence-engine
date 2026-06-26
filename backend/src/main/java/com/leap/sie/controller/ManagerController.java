@@ -1,7 +1,7 @@
-package com.leap.sdi.controller;
+package com.leap.sie.controller;
 
-import com.leap.sdi.dto.response.ManagerOpportunityResponse;
-import com.leap.sdi.service.ManagerService;
+import com.leap.sie.dto.response.ManagerOpportunityResponse;
+import com.leap.sie.service.ManagerService;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;

@@ -1,9 +1,9 @@
-package com.leap.sdi.controller;
+package com.leap.sie.controller;
 
-import com.leap.sdi.dto.request.ExploreActionRequest;
-import com.leap.sdi.dto.response.ExploreResponse;
-import com.leap.sdi.security.CurrentUser;
-import com.leap.sdi.service.StudentExploreService;
+import com.leap.sie.dto.request.ExploreActionRequest;
+import com.leap.sie.dto.response.ExploreResponse;
+import com.leap.sie.security.CurrentUser;
+import com.leap.sie.service.StudentExploreService;
 import jakarta.validation.Valid;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;

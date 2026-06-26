@@ -1,4 +1,4 @@
-package com.leap.sdi.common.enums;
+package com.leap.sie.common.enums;
 
 /**
  * Advisor's confidence in its own answer. HIGH if answerable from available info;

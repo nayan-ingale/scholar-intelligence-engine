@@ -1,6 +1,6 @@
-package com.leap.sdi.config;
+package com.leap.sie.config;
 
-import com.leap.sdi.security.JwtAuthFilter;
+import com.leap.sie.security.JwtAuthFilter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;

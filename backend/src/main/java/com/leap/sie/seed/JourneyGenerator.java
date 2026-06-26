@@ -1,8 +1,8 @@
-package com.leap.sdi.seed;
+package com.leap.sie.seed;
 
-import com.leap.sdi.common.enums.Stage;
-import com.leap.sdi.entity.Milestone;
-import com.leap.sdi.entity.Student;
+import com.leap.sie.common.enums.Stage;
+import com.leap.sie.entity.Milestone;
+import com.leap.sie.entity.Student;
 
 import java.time.LocalDate;
 import java.time.ZoneOffset;

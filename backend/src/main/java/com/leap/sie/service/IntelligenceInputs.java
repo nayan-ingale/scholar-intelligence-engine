@@ -1,16 +1,16 @@
-package com.leap.sdi.service;
+package com.leap.sie.service;
 
-import com.leap.sdi.dto.engine.AlternativeUni;
-import com.leap.sdi.dto.engine.ExpectationGap;
-import com.leap.sdi.dto.engine.ProductOpportunity;
-import com.leap.sdi.dto.llm.StudentProfile;
-import com.leap.sdi.engine.AlternativeUniEngine;
-import com.leap.sdi.engine.ExpectationGapEngine;
-import com.leap.sdi.engine.OpportunityEngine;
-import com.leap.sdi.entity.LikedCourse;
-import com.leap.sdi.entity.ShortlistCollege;
-import com.leap.sdi.entity.Student;
-import com.leap.sdi.entity.University;
+import com.leap.sie.dto.engine.AlternativeUni;
+import com.leap.sie.dto.engine.ExpectationGap;
+import com.leap.sie.dto.engine.ProductOpportunity;
+import com.leap.sie.dto.llm.StudentProfile;
+import com.leap.sie.engine.AlternativeUniEngine;
+import com.leap.sie.engine.ExpectationGapEngine;
+import com.leap.sie.engine.OpportunityEngine;
+import com.leap.sie.entity.LikedCourse;
+import com.leap.sie.entity.ShortlistCollege;
+import com.leap.sie.entity.Student;
+import com.leap.sie.entity.University;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;

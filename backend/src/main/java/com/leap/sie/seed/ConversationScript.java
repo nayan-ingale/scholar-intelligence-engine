@@ -1,10 +1,10 @@
-package com.leap.sdi.seed;
+package com.leap.sie.seed;
 
-import com.leap.sdi.entity.ChatConversation;
-import com.leap.sdi.entity.ChatMessage;
-import com.leap.sdi.entity.Student;
-import com.leap.sdi.entity.StudentInsight;
-import com.leap.sdi.seed.Archetype.ScriptedSignals;
+import com.leap.sie.entity.ChatConversation;
+import com.leap.sie.entity.ChatMessage;
+import com.leap.sie.entity.Student;
+import com.leap.sie.entity.StudentInsight;
+import com.leap.sie.seed.Archetype.ScriptedSignals;
 
 import java.time.Instant;
 import java.time.LocalDate;

@@ -1,14 +1,14 @@
-package com.leap.sdi.controller;
+package com.leap.sie.controller;
 
-import com.leap.sdi.common.ApiException;
-import com.leap.sdi.config.DemoClock;
-import com.leap.sdi.dto.response.AiBriefResponse;
-import com.leap.sdi.dto.response.DecisionResponse;
-import com.leap.sdi.entity.AiBriefData;
-import com.leap.sdi.entity.Decision;
-import com.leap.sdi.service.AiBriefService;
-import com.leap.sdi.service.DecisionMapper;
-import com.leap.sdi.service.DecisionService;
+import com.leap.sie.common.ApiException;
+import com.leap.sie.config.DemoClock;
+import com.leap.sie.dto.response.AiBriefResponse;
+import com.leap.sie.dto.response.DecisionResponse;
+import com.leap.sie.entity.AiBriefData;
+import com.leap.sie.entity.Decision;
+import com.leap.sie.service.AiBriefService;
+import com.leap.sie.service.DecisionMapper;
+import com.leap.sie.service.DecisionService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;

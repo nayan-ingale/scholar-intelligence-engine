@@ -8,8 +8,8 @@ import type { Role, SeededUser } from "./types";
 export const AUTH_STORAGE_KEY = "sdi.auth.session";
 
 /**
- * Seeded demo logins — mirror the backend DataSeeder (counsellors incl. a
- * finance counsellor, plus seeded student logins). These power the login
+ * Seeded demo logins — mirror the backend DataSeeder (a single counsellor,
+ * plus seeded student logins). These power the login
  * dropdown and (in demo mode only) the in-app persona switcher so a presenter
  * can flip STUDENT ⇄ COUNSELLOR without re-logging-in. Emails are the login key
  * (no password — POST /auth/login takes `{email}`).
@@ -22,8 +22,8 @@ export const AUTH_STORAGE_KEY = "sdi.auth.session";
  * they let the demo navigate end-to-end.
  */
 export const SEEDED_USERS: SeededUser[] = [
-  // Emails MUST match the backend DataSeeder (@sdi.demo). Aarav is owned by
-  // counsellor Rahul Verma, so the student→counsellor hand-off lands on Rahul's queue.
+  // Emails MUST match the backend DataSeeder (@sdi.demo). Every student is owned
+  // by counsellor Neha Sharma, so the student→counsellor hand-off lands on her queue.
   {
     email: "aarav.student@sdi.demo",
     name: "Aarav Sharma",
@@ -33,11 +33,6 @@ export const SEEDED_USERS: SeededUser[] = [
     email: "diya.student@sdi.demo",
     name: "Diya Patel",
     role: "STUDENT",
-  },
-  {
-    email: "rahul.counsellor@sdi.demo",
-    name: "Rahul Verma",
-    role: "COUNSELLOR",
   },
   {
     email: "neha.counsellor@sdi.demo",

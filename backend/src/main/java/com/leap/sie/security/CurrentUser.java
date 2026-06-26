@@ -1,6 +1,6 @@
-package com.leap.sdi.security;
+package com.leap.sie.security;
 
-import com.leap.sdi.common.enums.Role;
+import com.leap.sie.common.enums.Role;
 
 /**
  * The authenticated principal (LLD §5): the role, the principal id (student/counsellor/manager id),

@@ -1,7 +1,7 @@
-package com.leap.sdi.controller;
+package com.leap.sie.controller;
 
-import com.leap.sdi.dto.response.StudentDetailResponse;
-import com.leap.sdi.service.StudentService;
+import com.leap.sie.dto.response.StudentDetailResponse;
+import com.leap.sie.service.StudentService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;

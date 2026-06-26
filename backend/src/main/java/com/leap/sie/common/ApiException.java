@@ -1,4 +1,4 @@
-package com.leap.sdi.common;
+package com.leap.sie.common;
 
 import org.springframework.http.HttpStatus;
 

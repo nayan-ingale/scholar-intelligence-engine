@@ -1,6 +1,6 @@
-package com.leap.sdi.dto.request;
+package com.leap.sie.dto.request;
 
-import com.leap.sdi.common.enums.OutcomeType;
+import com.leap.sie.common.enums.OutcomeType;
 import jakarta.validation.constraints.NotNull;
 
 /** Record an outcome (LLD §9): {OutcomeType type, String note}. */

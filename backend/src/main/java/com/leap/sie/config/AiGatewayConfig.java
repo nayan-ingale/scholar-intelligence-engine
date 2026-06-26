@@ -1,4 +1,4 @@
-package com.leap.sdi.config;
+package com.leap.sie.config;
 
 import io.netty.channel.ChannelOption;
 import io.netty.handler.timeout.ReadTimeoutHandler;

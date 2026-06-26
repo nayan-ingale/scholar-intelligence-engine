@@ -1,8 +1,8 @@
-package com.leap.sdi.controller;
+package com.leap.sie.controller;
 
-import com.leap.sdi.dto.response.BriefResponse;
-import com.leap.sdi.security.CurrentUser;
-import com.leap.sdi.service.BriefService;
+import com.leap.sie.dto.response.BriefResponse;
+import com.leap.sie.security.CurrentUser;
+import com.leap.sie.service.BriefService;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;

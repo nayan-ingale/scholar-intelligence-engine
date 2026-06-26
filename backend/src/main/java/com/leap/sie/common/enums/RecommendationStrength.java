@@ -1,4 +1,4 @@
-package com.leap.sdi.common.enums;
+package com.leap.sie.common.enums;
 
 /**
  * How strongly the advisor recommends booking a counsellor. The FE maps this to the CTA:

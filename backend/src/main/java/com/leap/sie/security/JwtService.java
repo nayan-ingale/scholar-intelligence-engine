@@ -1,6 +1,6 @@
-package com.leap.sdi.security;
+package com.leap.sie.security;
 
-import com.leap.sdi.common.enums.Role;
+import com.leap.sie.common.enums.Role;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;

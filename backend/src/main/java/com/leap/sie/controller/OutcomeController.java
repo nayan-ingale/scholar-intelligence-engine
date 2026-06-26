@@ -1,7 +1,7 @@
-package com.leap.sdi.controller;
+package com.leap.sie.controller;
 
-import com.leap.sdi.dto.request.OutcomeRequest;
-import com.leap.sdi.service.OutcomeService;
+import com.leap.sie.dto.request.OutcomeRequest;
+import com.leap.sie.service.OutcomeService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;

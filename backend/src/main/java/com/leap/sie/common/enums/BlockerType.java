@@ -1,4 +1,4 @@
-package com.leap.sdi.common.enums;
+package com.leap.sie.common.enums;
 
 /**
  * Closed set of primary blockers (LLD §12). No admit-chance, no comparison.

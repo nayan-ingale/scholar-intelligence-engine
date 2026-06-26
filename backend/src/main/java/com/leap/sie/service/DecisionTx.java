@@ -1,20 +1,20 @@
-package com.leap.sdi.service;
+package com.leap.sie.service;
 
-import com.leap.sdi.common.ApiException;
-import com.leap.sdi.dto.engine.DecisionContext;
-import com.leap.sdi.dto.engine.DeterministicDecision;
-import com.leap.sdi.dto.llm.DecisionReasoning;
-import com.leap.sdi.engine.DecisionEngine;
-import com.leap.sdi.entity.ChatConversation;
-import com.leap.sdi.entity.Decision;
-import com.leap.sdi.entity.Student;
-import com.leap.sdi.entity.University;
-import com.leap.sdi.repository.ChatConversationRepository;
-import com.leap.sdi.repository.ChatMessageRepository;
-import com.leap.sdi.repository.DecisionRepository;
-import com.leap.sdi.repository.OutcomeRepository;
-import com.leap.sdi.repository.StudentRepository;
-import com.leap.sdi.repository.UniversityRepository;
+import com.leap.sie.common.ApiException;
+import com.leap.sie.dto.engine.DecisionContext;
+import com.leap.sie.dto.engine.DeterministicDecision;
+import com.leap.sie.dto.llm.DecisionReasoning;
+import com.leap.sie.engine.DecisionEngine;
+import com.leap.sie.entity.ChatConversation;
+import com.leap.sie.entity.Decision;
+import com.leap.sie.entity.Student;
+import com.leap.sie.entity.University;
+import com.leap.sie.repository.ChatConversationRepository;
+import com.leap.sie.repository.ChatMessageRepository;
+import com.leap.sie.repository.DecisionRepository;
+import com.leap.sie.repository.OutcomeRepository;
+import com.leap.sie.repository.StudentRepository;
+import com.leap.sie.repository.UniversityRepository;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 

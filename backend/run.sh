@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Start the Scholar Decision Intelligence backend with its env loaded.
+# Start the Scholar Intelligence Engine backend with its env loaded.
 #
 # Spring Boot has NO dotenv dependency, so the AI Gateway vars (AI_BASE_URL / AI_API_KEY /
 # AI_MODEL) and DB/JWT must be exported BEFORE `spring-boot:run`. This script loads

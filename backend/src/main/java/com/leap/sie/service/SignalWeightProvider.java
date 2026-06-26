@@ -1,8 +1,8 @@
-package com.leap.sdi.service;
+package com.leap.sie.service;
 
-import com.leap.sdi.engine.SignalKeys;
-import com.leap.sdi.entity.SignalWeight;
-import com.leap.sdi.repository.SignalWeightRepository;
+import com.leap.sie.engine.SignalKeys;
+import com.leap.sie.entity.SignalWeight;
+import com.leap.sie.repository.SignalWeightRepository;
 import org.springframework.stereotype.Component;
 
 import java.util.HashMap;

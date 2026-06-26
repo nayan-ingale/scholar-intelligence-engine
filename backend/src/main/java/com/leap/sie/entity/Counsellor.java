@@ -1,7 +1,7 @@
-package com.leap.sdi.entity;
+package com.leap.sie.entity;
 
-import com.leap.sdi.common.Ids;
-import com.leap.sdi.common.enums.Role;
+import com.leap.sie.common.Ids;
+import com.leap.sie.common.enums.Role;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;

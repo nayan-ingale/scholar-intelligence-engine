@@ -1,4 +1,4 @@
-package com.leap.sdi.security;
+package com.leap.sie.security;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;

@@ -1,4 +1,4 @@
-package com.leap.sdi.dto.response;
+package com.leap.sie.dto.response;
 
 /**
  * A university/course card in the explore listing. The university + course details are nested

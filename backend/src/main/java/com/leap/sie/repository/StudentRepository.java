@@ -1,6 +1,6 @@
-package com.leap.sdi.repository;
+package com.leap.sie.repository;
 
-import com.leap.sdi.entity.Student;
+import com.leap.sie.entity.Student;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;

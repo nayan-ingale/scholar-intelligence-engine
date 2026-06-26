@@ -1,9 +1,9 @@
-package com.leap.sdi.dto.llm;
+package com.leap.sie.dto.llm;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonPropertyDescription;
-import com.leap.sdi.common.enums.AnswerConfidence;
-import com.leap.sdi.common.enums.RecommendationStrength;
+import com.leap.sie.common.enums.AnswerConfidence;
+import com.leap.sie.common.enums.RecommendationStrength;
 
 /**
  * Student advisor — ONE structured call returns reply + control + extracted signals

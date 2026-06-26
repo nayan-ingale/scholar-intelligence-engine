@@ -1,4 +1,4 @@
-package com.leap.sdi.common.enums;
+package com.leap.sie.common.enums;
 
 /**
  * Outcome of a counsellor interaction, fed back into the learning loop to nudge

@@ -1,10 +1,10 @@
-package com.leap.sdi.dto.llm;
+package com.leap.sie.dto.llm;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonPropertyDescription;
-import com.leap.sdi.common.enums.BlockerType;
-import com.leap.sdi.common.enums.Channel;
-import com.leap.sdi.common.enums.Owner;
+import com.leap.sie.common.enums.BlockerType;
+import com.leap.sie.common.enums.Channel;
+import com.leap.sie.common.enums.Owner;
 
 import java.util.List;
 

@@ -1,13 +1,13 @@
-package com.leap.sdi.service;
+package com.leap.sie.service;
 
-import com.leap.sdi.config.DemoClock;
-import com.leap.sdi.dto.response.BriefResponse;
-import com.leap.sdi.dto.response.DecisionSummary;
-import com.leap.sdi.entity.Counsellor;
-import com.leap.sdi.entity.Decision;
-import com.leap.sdi.entity.Student;
-import com.leap.sdi.repository.CounsellorRepository;
-import com.leap.sdi.repository.StudentRepository;
+import com.leap.sie.config.DemoClock;
+import com.leap.sie.dto.response.BriefResponse;
+import com.leap.sie.dto.response.DecisionSummary;
+import com.leap.sie.entity.Counsellor;
+import com.leap.sie.entity.Decision;
+import com.leap.sie.entity.Student;
+import com.leap.sie.repository.CounsellorRepository;
+import com.leap.sie.repository.StudentRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -111,7 +111,7 @@ public class BriefService {
             case COOL -> 30 + r * 0.2;
         };
         // A clear blocker nudges priority up (actionable).
-        if (s.primaryBlocker() != null && s.primaryBlocker() != com.leap.sdi.common.enums.BlockerType.NONE) {
+        if (s.primaryBlocker() != null && s.primaryBlocker() != com.leap.sie.common.enums.BlockerType.NONE) {
             base += 5;
         }
         return base;

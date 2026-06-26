@@ -1,4 +1,4 @@
-package com.leap.sdi.dto.llm;
+package com.leap.sie.dto.llm;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonPropertyDescription;

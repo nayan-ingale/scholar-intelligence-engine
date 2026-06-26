@@ -1,9 +1,9 @@
-package com.leap.sdi.engine;
+package com.leap.sie.engine;
 
-import com.leap.sdi.common.enums.BlockerType;
-import com.leap.sdi.common.enums.ConcernLevel;
-import com.leap.sdi.dto.engine.DecisionContext;
-import com.leap.sdi.entity.StudentInsight;
+import com.leap.sie.common.enums.BlockerType;
+import com.leap.sie.common.enums.ConcernLevel;
+import com.leap.sie.dto.engine.DecisionContext;
+import com.leap.sie.entity.StudentInsight;
 
 /**
  * Candidate primary-blocker inference (LLD §12), PURE. Rules fuse the typed funnel state
@@ -89,7 +89,7 @@ public final class BlockerInferencer {
 
         // Documents: in/near application but no docs uploaded.
         boolean appPhase = ctx.stage() != null
-                && (ctx.stage().ordinal() >= com.leap.sdi.common.enums.Stage.APPLICATION.ordinal());
+                && (ctx.stage().ordinal() >= com.leap.sie.common.enums.Stage.APPLICATION.ordinal());
         if (ctx.documentsCount() == 0 && (appPhase || ctx.paymentsCount() > 0)) {
             return new Inferred(BlockerType.DOCUMENTS,
                     "Has committed (payment/application stage) but no documents uploaded yet.");

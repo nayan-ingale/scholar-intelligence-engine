@@ -1,18 +1,18 @@
-package com.leap.sdi.seed;
+package com.leap.sie.seed;
 
-import com.leap.sdi.dto.llm.AdvisorTurnResult;
-import com.leap.sdi.dto.llm.ConversationSignals;
-import com.leap.sdi.entity.ChatConversation;
-import com.leap.sdi.entity.ChatMessage;
-import com.leap.sdi.entity.StudentInsight;
-import com.leap.sdi.entity.University;
-import com.leap.sdi.llm.AiGateway;
-import com.leap.sdi.repository.ChatConversationRepository;
-import com.leap.sdi.repository.ChatMessageRepository;
-import com.leap.sdi.repository.StudentInsightRepository;
-import com.leap.sdi.repository.UniversityRepository;
-import com.leap.sdi.service.AiBriefService;
-import com.leap.sdi.service.DecisionService;
+import com.leap.sie.dto.llm.AdvisorTurnResult;
+import com.leap.sie.dto.llm.ConversationSignals;
+import com.leap.sie.entity.ChatConversation;
+import com.leap.sie.entity.ChatMessage;
+import com.leap.sie.entity.StudentInsight;
+import com.leap.sie.entity.University;
+import com.leap.sie.llm.AiGateway;
+import com.leap.sie.repository.ChatConversationRepository;
+import com.leap.sie.repository.ChatMessageRepository;
+import com.leap.sie.repository.StudentInsightRepository;
+import com.leap.sie.repository.UniversityRepository;
+import com.leap.sie.service.AiBriefService;
+import com.leap.sie.service.DecisionService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
@@ -134,14 +134,14 @@ public class Prewarmer {
 
         @Transactional
         public void persistSignals(String studentId, ConversationSignals s,
-                                  com.leap.sdi.dto.llm.StudentProfile profile) {
+                                  com.leap.sie.dto.llm.StudentProfile profile) {
             StudentInsight in = insights.findByStudentId(studentId).orElse(null);
             if (in == null) {
                 return;
             }
             // DEMO-MODE intelligence extension: merge the extracted profile (non-null wins).
             if (profile != null) {
-                in.setProfile(com.leap.sdi.dto.llm.StudentProfile.merge(in.getProfile(), profile));
+                in.setProfile(com.leap.sie.dto.llm.StudentProfile.merge(in.getProfile(), profile));
             }
             if (s == null) {
                 in.setUpdatedAt(Instant.now());

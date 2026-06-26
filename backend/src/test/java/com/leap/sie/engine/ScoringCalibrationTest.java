@@ -1,11 +1,11 @@
-package com.leap.sdi.engine;
+package com.leap.sie.engine;
 
-import com.leap.sdi.common.enums.ConcernLevel;
-import com.leap.sdi.common.enums.Stage;
-import com.leap.sdi.dto.engine.DecisionContext;
-import com.leap.sdi.dto.llm.StudentProfile;
-import com.leap.sdi.entity.StudentInsight;
-import com.leap.sdi.entity.University;
+import com.leap.sie.common.enums.ConcernLevel;
+import com.leap.sie.common.enums.Stage;
+import com.leap.sie.dto.engine.DecisionContext;
+import com.leap.sie.dto.llm.StudentProfile;
+import com.leap.sie.entity.StudentInsight;
+import com.leap.sie.entity.University;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
@@ -557,14 +557,14 @@ class ScoringCalibrationTest {
     @Test
     void confidence_blockerAddsFive() {
         int withBlocker = confidenceCalculator.baseConfidence(coldCtx(),
-                com.leap.sdi.common.enums.BlockerType.FINANCIAL);
+                com.leap.sie.common.enums.BlockerType.FINANCIAL);
         assertEquals(25, withBlocker);                    // 20 + 5
     }
 
     @Test
     void confidence_noneBlocker_noBonus() {
         int s = confidenceCalculator.baseConfidence(coldCtx(),
-                com.leap.sdi.common.enums.BlockerType.NONE);
+                com.leap.sie.common.enums.BlockerType.NONE);
         assertEquals(20, s);
     }
 
@@ -586,9 +586,9 @@ class ScoringCalibrationTest {
         in.setConversationSummary("rich");
         DecisionContext c = new DecisionContext("stu", LocalDate.of(2026, 6, 26), Stage.APPLICATION, in,
                 9, 9, 0, 9, 9, true, true, true,
-                List.of(new com.leap.sdi.entity.Outcome()), Map.of(),
+                List.of(new com.leap.sie.entity.Outcome()), Map.of(),
                 30, List.of(), List.of());
-        int s = confidenceCalculator.baseConfidence(c, com.leap.sdi.common.enums.BlockerType.FINANCIAL);
+        int s = confidenceCalculator.baseConfidence(c, com.leap.sie.common.enums.BlockerType.FINANCIAL);
         assertTrue(s <= 100, "confidence must clamp at 100 but was " + s);
     }
 
@@ -596,7 +596,7 @@ class ScoringCalibrationTest {
     void confidence_priorOutcomesAddFive() {
         DecisionContext c = new DecisionContext("stu", LocalDate.of(2026, 6, 26), Stage.EXPLORING, emptyInsight(),
                 0, 0, 0, 0, 0, false, false, false,
-                List.of(new com.leap.sdi.entity.Outcome()), Map.of(),
+                List.of(new com.leap.sie.entity.Outcome()), Map.of(),
                 0, List.of(), List.of());
         int s = confidenceCalculator.baseConfidence(c, null);
         assertEquals(25, s);                              // 20 + 5 prior outcomes

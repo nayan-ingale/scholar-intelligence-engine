@@ -1,10 +1,10 @@
-package com.leap.sdi.service;
+package com.leap.sie.service;
 
-import com.leap.sdi.config.DemoClock;
-import com.leap.sdi.dto.response.AiBriefResponse;
-import com.leap.sdi.dto.response.DecisionResponse;
-import com.leap.sdi.entity.AiBriefData;
-import com.leap.sdi.entity.Decision;
+import com.leap.sie.config.DemoClock;
+import com.leap.sie.dto.response.AiBriefResponse;
+import com.leap.sie.dto.response.DecisionResponse;
+import com.leap.sie.entity.AiBriefData;
+import com.leap.sie.entity.Decision;
 
 import org.springframework.stereotype.Service;
 

@@ -1,13 +1,13 @@
-package com.leap.sdi.seed;
+package com.leap.sie.seed;
 
-import com.leap.sdi.entity.AppointmentEvent;
-import com.leap.sdi.entity.Course;
-import com.leap.sdi.entity.EducationFinancing;
-import com.leap.sdi.entity.LikedCourse;
-import com.leap.sdi.entity.PaymentOrder;
-import com.leap.sdi.entity.ShortlistCollege;
-import com.leap.sdi.entity.Student;
-import com.leap.sdi.entity.StudentDocument;
+import com.leap.sie.entity.AppointmentEvent;
+import com.leap.sie.entity.Course;
+import com.leap.sie.entity.EducationFinancing;
+import com.leap.sie.entity.LikedCourse;
+import com.leap.sie.entity.PaymentOrder;
+import com.leap.sie.entity.ShortlistCollege;
+import com.leap.sie.entity.Student;
+import com.leap.sie.entity.StudentDocument;
 
 import java.time.LocalDate;
 import java.time.ZoneOffset;

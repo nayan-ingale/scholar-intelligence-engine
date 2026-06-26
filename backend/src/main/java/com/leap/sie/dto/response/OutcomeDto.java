@@ -1,6 +1,6 @@
-package com.leap.sdi.dto.response;
+package com.leap.sie.dto.response;
 
-import com.leap.sdi.common.enums.OutcomeType;
+import com.leap.sie.common.enums.OutcomeType;
 
 import java.time.Instant;
 

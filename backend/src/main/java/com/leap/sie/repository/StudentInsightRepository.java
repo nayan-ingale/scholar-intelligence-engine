@@ -1,6 +1,6 @@
-package com.leap.sdi.repository;
+package com.leap.sie.repository;
 
-import com.leap.sdi.entity.StudentInsight;
+import com.leap.sie.entity.StudentInsight;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

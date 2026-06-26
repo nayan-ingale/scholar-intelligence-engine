@@ -1,4 +1,4 @@
-package com.leap.sdi.common.enums;
+package com.leap.sie.common.enums;
 
 /** Recommended outreach channel for the next best action. */
 public enum Channel {

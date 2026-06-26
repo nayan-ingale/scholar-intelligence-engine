@@ -1,4 +1,4 @@
-# Scholar Decision Intelligence — Technical Design & Execution Blueprint
+# Scholar Intelligence Engine — Technical Design & Execution Blueprint
 
 > **Status:** Draft v1 — awaiting CTO/founder approval. **No code is written until this is approved.**
 > **Author:** Founding Engineer / Staff Architect (hackathon)
@@ -76,7 +76,7 @@ A **decision layer above operational systems** — it reads behaviour, decides, 
 A pnpm + Turborepo monorepo. Modular by package = the "backend should be modular + scalable" requirement, satisfied without Kotlin/Spring overhead.
 
 ```
-scholar-decision-intelligence/
+scholar-intelligence-engine/
 ├─ TECHNICAL_BLUEPRINT.md            ← this file
 ├─ package.json                      ← pnpm workspace root
 ├─ pnpm-workspace.yaml
@@ -307,7 +307,7 @@ erDiagram
 
 ## 6. Mock Dataset Design
 
-**Scale:** 12–15 students · 3 counsellors (incl. 1 finance counsellor) · 1 manager · ~20 universities / ~40 courses · ~30 days of behaviour history per student.
+**Scale:** 12–15 students · 1 counsellor · 1 manager · ~20 universities / ~40 courses · ~30 days of behaviour history per student.
 
 Each student is a **distinct story** with an expected decision outcome (so the demo is legible). Archetype → expected engine output:
 

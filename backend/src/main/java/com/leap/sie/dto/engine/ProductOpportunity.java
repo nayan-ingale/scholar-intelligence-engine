@@ -1,8 +1,8 @@
-package com.leap.sdi.dto.engine;
+package com.leap.sie.dto.engine;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonPropertyDescription;
-import com.leap.sdi.common.enums.OpportunityType;
+import com.leap.sie.common.enums.OpportunityType;
 
 /**
  * A contextually-relevant Leap product recommendation produced by the {@code OpportunityEngine}

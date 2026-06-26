@@ -1,12 +1,12 @@
-package com.leap.sdi.service;
+package com.leap.sie.service;
 
-import com.leap.sdi.common.ApiException;
-import com.leap.sdi.common.enums.ConcernLevel;
-import com.leap.sdi.common.enums.InjectSignalType;
-import com.leap.sdi.entity.Student;
-import com.leap.sdi.entity.StudentInsight;
-import com.leap.sdi.repository.StudentInsightRepository;
-import com.leap.sdi.repository.StudentRepository;
+import com.leap.sie.common.ApiException;
+import com.leap.sie.common.enums.ConcernLevel;
+import com.leap.sie.common.enums.InjectSignalType;
+import com.leap.sie.entity.Student;
+import com.leap.sie.entity.StudentInsight;
+import com.leap.sie.repository.StudentInsightRepository;
+import com.leap.sie.repository.StudentRepository;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 

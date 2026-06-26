@@ -1,7 +1,7 @@
-package com.leap.sdi.entity;
+package com.leap.sie.entity;
 
-import com.leap.sdi.common.Ids;
-import com.leap.sdi.common.enums.ConcernLevel;
+import com.leap.sie.common.Ids;
+import com.leap.sie.common.enums.ConcernLevel;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -109,7 +109,7 @@ public class StudentInsight {
      */
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "profile", columnDefinition = "jsonb")
-    private com.leap.sdi.dto.llm.StudentProfile profile;
+    private com.leap.sie.dto.llm.StudentProfile profile;
 
     private Instant updatedAt;
 

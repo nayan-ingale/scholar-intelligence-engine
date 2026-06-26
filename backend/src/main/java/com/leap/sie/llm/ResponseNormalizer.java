@@ -1,4 +1,4 @@
-package com.leap.sdi.llm;
+package com.leap.sie.llm;
 
 import org.springframework.stereotype.Component;
 

@@ -1,9 +1,9 @@
-package com.leap.sdi.dto.engine;
+package com.leap.sie.dto.engine;
 
-import com.leap.sdi.common.enums.Stage;
-import com.leap.sdi.entity.Outcome;
-import com.leap.sdi.entity.StudentInsight;
-import com.leap.sdi.entity.University;
+import com.leap.sie.common.enums.Stage;
+import com.leap.sie.entity.Outcome;
+import com.leap.sie.entity.StudentInsight;
+import com.leap.sie.entity.University;
 
 import java.time.LocalDate;
 import java.util.List;
