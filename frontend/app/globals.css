@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =============================================================================
+   Scholar Decision Intelligence — Design System Tokens
+   -----------------------------------------------------------------------------
+   A premium, restrained palette for a Leap internal-tool feel — confident,
+   professional, calm. Deliberately NOT generic-AI: no purple-on-white gradient,
+   no Inter-as-default. The system colour is a deep, trustworthy TEAL; surfaces
+   sit on a warm off-white "paper"; text follows a clear 3-step slate hierarchy.
+
+   Tokens are HSL triples (shadcn convention) so Tailwind can apply opacity
+   modifiers, e.g. `bg-primary/10`. Read them as `hsl(var(--token))`.
+
+     PALETTE (reference hex)
+     ├─ primary        #0E766E  deep teal        — CTAs, active nav, focus
+     ├─ primary-hover  #0B5F58  darker teal
+     ├─ accent ink     #0C4A45  deepest teal     — headings on light
+     ├─ background     #F8F7F4  warm paper        — app canvas
+     ├─ card           #FFFFFF  pure white        — elevated surfaces
+     ├─ foreground     #1B2430  near-black slate  — primary text
+     ├─ muted text     #5A6573  slate-500         — secondary text
+     ├─ border         #E7E4DD  warm hairline
+     ├─ success        #15803D  green             — HOT / positive
+     ├─ warning        #B45309  amber             — WARM / caution
+     ├─ danger         #B91C1C  red               — AT_RISK / destructive
+     └─ info           #1D4ED8  blue              — neutral status
+
+   RADII  : --radius 0.875rem (14px) base; sm/md/lg/xl derive from it (10–16px).
+   SHADOWS: soft, low-spread elevation (see --shadow-* + the `.shadow-soft*`
+            utilities) — never harsh black drop shadows.
+   ========================================================================== */
+
+@layer base {
+  :root {
+    /* --- Surfaces & text ------------------------------------------------ */
+    --background: 40 24% 96%; /* warm paper #F8F7F4 */
+    --foreground: 215 28% 15%; /* slate ink   #1B2430 */
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 28% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 28% 15%;
+
+    /* --- Brand ----------------------------------------------------------- */
+    --primary: 174 79% 26%; /* deep teal #0E766E */
+    --primary-foreground: 168 60% 97%;
+
+    --secondary: 40 16% 92%; /* warm neutral chip */
+    --secondary-foreground: 215 25% 22%;
+
+    --muted: 40 16% 93%;
+    --muted-foreground: 215 12% 40%; /* #5A6573 */
+
+    --accent: 174 60% 94%; /* faint teal wash for hovers/highlights */
+    --accent-foreground: 176 70% 16%;
+
+    /* --- Status (semantic) ---------------------------------------------- */
+    --success: 142 70% 29%;
+    --success-foreground: 140 60% 97%;
+    --warning: 32 92% 36%;
+    --warning-foreground: 38 92% 97%;
+    --info: 224 76% 46%;
+    --info-foreground: 220 90% 98%;
+    --destructive: 0 72% 42%;
+    --destructive-foreground: 0 86% 98%;
+
+    /* --- Lines, inputs, focus ------------------------------------------- */
+    --border: 40 16% 88%; /* warm hairline #E7E4DD */
+    --input: 40 16% 88%;
+    --ring: 174 79% 30%; /* teal focus ring */
+
+    /* --- Readiness band accents (counsellor gauge / badges) ------------- */
+    --band-hot: 142 70% 32%;
+    --band-warm: 32 92% 42%;
+    --band-cool: 199 84% 40%;
+    --band-risk: 0 72% 50%;
+
+    /* --- Radii ----------------------------------------------------------- */
+    --radius: 0.875rem; /* 14px */
+
+    /* --- Soft elevation shadows ----------------------------------------- */
+    --shadow-soft-sm: 0 1px 2px 0 hsl(215 25% 15% / 0.04),
+      0 1px 3px 0 hsl(215 25% 15% / 0.06);
+    --shadow-soft: 0 2px 4px -1px hsl(215 25% 15% / 0.05),
+      0 6px 16px -4px hsl(215 25% 15% / 0.08);
+    --shadow-soft-lg: 0 8px 24px -6px hsl(215 25% 15% / 0.10),
+      0 16px 48px -12px hsl(215 25% 15% / 0.12);
+
+    --chart-1: 174 79% 32%;
+    --chart-2: 199 84% 45%;
+    --chart-3: 32 92% 48%;
+    --chart-4: 262 60% 55%;
+    --chart-5: 142 60% 40%;
+  }
+
+  /* Dark mode tokens — present so `next-themes` / shadcn primitives resolve,
+     even though the demo runs light. A deep slate canvas with the same teal. */
+  .dark {
+    --background: 215 32% 9%;
+    --foreground: 40 20% 94%;
+    --card: 215 30% 12%;
+    --card-foreground: 40 20% 94%;
+    --popover: 215 30% 12%;
+    --popover-foreground: 40 20% 94%;
+    --primary: 173 70% 45%;
+    --primary-foreground: 215 40% 8%;
+    --secondary: 215 22% 18%;
+    --secondary-foreground: 40 20% 94%;
+    --muted: 215 22% 18%;
+    --muted-foreground: 215 14% 65%;
+    --accent: 215 24% 20%;
+    --accent-foreground: 173 70% 70%;
+    --success: 142 60% 45%;
+    --success-foreground: 140 40% 10%;
+    --warning: 32 90% 55%;
+    --warning-foreground: 38 50% 10%;
+    --info: 217 90% 65%;
+    --info-foreground: 220 40% 10%;
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 30% 10%;
+    --border: 215 20% 22%;
+    --input: 215 20% 22%;
+    --ring: 173 70% 50%;
+    --band-hot: 142 60% 50%;
+    --band-warm: 32 90% 58%;
+    --band-cool: 199 80% 58%;
+    --band-risk: 0 70% 62%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01", "cv01", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+  /* Headings lean on the display face + tight tracking for a premium feel */
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight text-balance;
+  }
+  /* Tabular figures for any metric/number surfaces */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .shadow-soft-sm {
+    box-shadow: var(--shadow-soft-sm);
+  }
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+  .shadow-soft-lg {
+    box-shadow: var(--shadow-soft-lg);
+  }
+  /* Subtle premium background: a faint warm-to-paper wash + hairline grid.
+     Replaces the cliché purple gradient with something quiet and tactile. */
+  .bg-app-canvas {
+    background-color: hsl(var(--background));
+    background-image: radial-gradient(
+        circle at 1px 1px,
+        hsl(215 25% 15% / 0.025) 1px,
+        transparent 0
+      );
+    background-size: 26px 26px;
+  }
+  /* Faint teal-to-paper wash. Both stops derive from the accent/background
+     tokens so it stays legible in either theme (no hardcoded light stop that
+     would clash on a dark canvas). */
+  .bg-brand-wash {
+    background-image: linear-gradient(
+      180deg,
+      hsl(var(--accent)) 0%,
+      hsl(var(--card)) 70%
+    );
+  }
+}

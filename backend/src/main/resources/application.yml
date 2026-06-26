@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: scholar-decision-intelligence
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/sdi}
+    username: ${DATABASE_USER:sdi}
+    password: ${DATABASE_PASSWORD:sdi}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      # update: add/alter columns on boot without dropping data; seeder guards against re-seeding.
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+        # Batch-load lazy collections (the student's signal bags) to avoid N+1 without a
+        # multi-bag JOIN FETCH (which would throw MultipleBagFetchException). See StudentRepository.
+        default_batch_fetch_size: 100
+    show-sql: false
+
+server:
+  port: 8080
+  servlet:
+    # All controllers are served under /api (LLD §8); the FE base is http://localhost:8080/api.
+    context-path: /api
+
+# --- App properties ---
+demo:
+  # Mutable "today" for the demo clock; advance-day mutates it at runtime.
+  today: 2026-06-26
+
+sdi:
+  # full = 15 archetype students + real AI pre-warm; lite = 5 students (fast dev loop).
+  seed-mode: full
+
+# --- AI Gateway (LLD §13) — provider-agnostic, OpenAI-compatible transport (Qwen/vLLM today).
+# The service POSTs to ${base-url}/chat/completions with `Authorization: Bearer ${api-key}`.
+ai:
+  gateway:
+    base-url: ${AI_BASE_URL:}
+    api-key: ${AI_API_KEY:}
+    model: ${AI_MODEL:}
+    temperature: 0
+    max-tokens: 4096
+    timeout-seconds: 60
+    max-retries: 2
+    json-mode: true
+    disable-reasoning: false

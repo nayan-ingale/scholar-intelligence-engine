@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: sdi-postgres
+    environment:
+      POSTGRES_DB: sdi
+      POSTGRES_USER: sdi
+      POSTGRES_PASSWORD: sdi
+    ports:
+      - "5432:5432"
+    volumes:
+      - sdi-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sdi -d sdi"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  sdi-pgdata:
